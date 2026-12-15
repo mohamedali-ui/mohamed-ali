@@ -144,3 +144,22 @@ p{text-wrap:pretty}
   .ps-call{bottom:calc(76px + env(safe-area-inset-bottom) + 74px);width:46px;height:46px}
   .ps-wa-m{display:grid;bottom:calc(76px + env(safe-area-inset-bottom) + 14px);width:52px;height:52px}
 }
+
+/* ---------- الحجز متعدد الخطوات ---------- */
+.bprog{display:flex;gap:6px;margin:16px 0 8px}
+.bprog .dot{flex:1;height:5px;border-radius:99px;background:var(--line);transition:background-color .3s var(--ease)}
+.bprog .dot.on{background:linear-gradient(90deg,var(--sky),var(--blue))}
+.bstep-label{font-size:.82rem;color:var(--muted);margin:0 0 14px;font-weight:600}
+.bstep{animation:bsIn .28s var(--ease)}
+@keyframes bsIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bnav{display:flex;gap:10px;margin-top:6px}
+.bnav .btn{flex:1}
+.bsum{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.bsum-list{margin:0;display:grid;gap:8px}
+.bsum-list div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.bsum-list div:last-child{border-bottom:0;padding-bottom:0}
+.bsum-list dt{color:var(--muted);font-size:.85rem;margin:0}
+.bsum-list dd{margin:0;font-weight:600;font-size:.9rem;text-align:end}
+[hidden]{display:none !important}
+.bnav{flex-wrap:wrap}
+.bnav .btn{flex:1 1 0;min-width:0;white-space:normal;text-align:center;line-height:1.3}
