@@ -39,3 +39,27 @@
   window.addEventListener('resize', onScroll);
   update();
 })();
+
+/* زر الاتصال المباشر + واتساب عائم على الموبايل (نفس الرقم الموجود في الفوتر) */
+(function () {
+  'use strict';
+  if (document.querySelector('.ps-call')) return;
+  var PHONE = '+201104195812';
+  var WA = 'https://wa.me/201104195812?text=' + encodeURIComponent('أهلاً، عايز أحجز ميعاد في عيادة بيرل سمايل.');
+
+  var call = document.createElement('a');
+  call.className = 'ps-call';
+  call.href = 'tel:' + PHONE;
+  call.setAttribute('aria-label', 'اتصل بالعيادة');
+  call.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.6 4-2 1.4a11 11 0 0 0 5.9 5.9l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg>';
+  document.body.appendChild(call);
+
+  var wa = document.createElement('a');
+  wa.className = 'ps-wa-m';
+  wa.href = WA;
+  wa.target = '_blank';
+  wa.rel = 'noopener';
+  wa.setAttribute('aria-label', 'واتساب العيادة');
+  wa.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4M12 22a10 10 0 0 1-5.1-1.4L3 22l1.4-3.8A10 10 0 1 1 12 22Z"/></svg>';
+  document.body.appendChild(wa);
+})();
