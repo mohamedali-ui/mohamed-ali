@@ -261,36 +261,52 @@ a.card:hover{transform:translateY(-3px);border-color:#bcd8e8;box-shadow:var(--sh
       </div>
       <div class="loc" style="align-items:start">
         <form class="hero-card reveal" id="bookForm" novalidate style="box-shadow:none">
-          <div class="book-head"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v3.5M16 3v3.5"/></svg></span><h3>بيانات الحجز</h3></div>
-          <p class="hint">كل الحقول مطلوبة ما عدا الملاحظات.</p>
-          <label class="field" for="b-name"><span>الاسم</span><input id="b-name" name="name" type="text" placeholder="اسمك" autocomplete="name" required></label>
-          <label class="field" for="b-phone"><span>رقم الموبايل</span><input id="b-phone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" required></label>
-          <label class="field" for="b-service"><span>الخدمة</span><select id="b-service" name="service"><option>تنظيف الأسنان</option>
-<option>تبييض الأسنان</option>
-<option>تقويم الأسنان</option>
-<option>زراعة الأسنان</option>
-<option>تركيبات الأسنان</option>
-<option>حشوات تجميلية</option>
-<option>علاج جذور (عصب)</option>
-<option>خلع الأسنان</option>
-<option>أسنان الأطفال</option>
-<option>تجميل الابتسامة</option><option>مش متأكد</option></select></label>
-          <label class="field" for="b-date"><span>اليوم اللي يناسبك</span><input id="b-date" name="date" type="date" dir="ltr" required></label>
-          <p class="warn" id="fridayWarn" role="alert">الجمعة العيادة مقفولة. اختار يوم تاني، وأقرب يوم متاح السبت من 10 الصبح.</p>
-          <div class="field"><span>الميعاد اللي يناسبك</span>
-            <div class="slots" role="radiogroup" aria-label="فترة الميعاد">
-              <label class="slot"><input type="radio" name="slot" value="من 10 لـ 12"><span>10-12</span></label>
-              <label class="slot"><input type="radio" name="slot" value="من 12 لـ 2"><span>12-2</span></label>
-              <label class="slot"><input type="radio" name="slot" value="من 2 لـ 4"><span>2-4</span></label>
-              <label class="slot"><input type="radio" name="slot" value="من 4 لـ 6" checked><span>4-6</span></label>
-              <label class="slot"><input type="radio" name="slot" value="من 6 لـ 9"><span>6-9</span></label>
-            </div>
+          <div class="book-head"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v3.5M16 3v3.5"/></svg></span><h3>احجز في 6 خطوات</h3></div>
+          <p class="hint">الموعد مش مؤكد غير لما العيادة توافق. مفيش دفع أونلاين ومفيش تسجيل.</p>
+
+          <div class="bprog" id="bProg" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <p class="bstep-label" id="bStepLabel">الخطوة 1 من 6 · الخدمة</p>
+
+          <div class="bstep" data-step="1">
+            <label class="field" for="b-service"><span>الخدمة</span><select id="b-service" name="service"><option>تنظيف الأسنان</option><option>تبييض الأسنان</option><option>تقويم الأسنان</option><option>زراعة الأسنان</option><option>تركيبات الأسنان</option><option>حشوات تجميلية</option><option>علاج جذور (عصب)</option><option>خلع الأسنان</option><option>أسنان الأطفال</option><option>تجميل الابتسامة</option><option>مش متأكد</option></select></label>
+            <p class="hint">مش متأكد من الخدمة؟ اختار «مش متأكد» والاستقبال يساعدك.</p>
           </div>
-          <label class="field" for="b-notes"><span>ملاحظات (اختياري)</span><textarea id="b-notes" name="notes" placeholder="مثلاً: عندي وجع في الضرس الشمال، أو أول زيارة"></textarea></label>
-          <button class="btn btn-wa btn-block" type="submit">ابعت طلب الحجز على واتساب</button>
-          <p class="err" id="bookErr" role="alert">اكتب الاسم ورقم الموبايل واختار اليوم الأول.</p>
+
+          <div class="bstep" data-step="2" hidden>
+            <label class="field" for="b-doctor"><span>الدكتور (اختياري)</span><select id="b-doctor" name="doctor"><option>أي دكتور متاح</option><option>د. سارة عبد الرحمن</option><option>د. كريم فؤاد</option></select></label>
+            <p class="hint">الأسماء دي بيانات تجريبية للنموذج، وبتتملي من فريق العيادة الحقيقي.</p>
+          </div>
+
+          <div class="bstep" data-step="3" hidden>
+            <label class="field" for="b-date"><span>اليوم اللي يناسبك</span><input id="b-date" name="date" type="date" dir="ltr" required></label>
+            <p class="warn" id="fridayWarn" role="alert">الجمعة العيادة مقفولة. اختار يوم تاني، وأقرب يوم متاح السبت من 10 الصبح.</p>
+          </div>
+
+          <div class="bstep" data-step="4" hidden>
+            <div class="field"><span>الفترة اللي تناسبك</span>
+              <div class="slots" role="radiogroup" aria-label="فترة الميعاد"><label class="slot"><input type="radio" name="slot" value="من 10 لـ 12"><span>10-12</span></label><label class="slot"><input type="radio" name="slot" value="من 12 لـ 2"><span>12-2</span></label><label class="slot"><input type="radio" name="slot" value="من 2 لـ 4"><span>2-4</span></label><label class="slot"><input type="radio" name="slot" value="من 4 لـ 6" checked><span>4-6</span></label><label class="slot"><input type="radio" name="slot" value="من 6 لـ 9"><span>6-9</span></label></div>
+            </div>
+            <p class="hint">الفترات دي تفضيل مش تأكيد. العيادة بترد وتأكد الفترة النهائية.</p>
+          </div>
+
+          <div class="bstep" data-step="5" hidden>
+            <label class="field" for="b-name"><span>الاسم</span><input id="b-name" name="name" type="text" placeholder="اسمك" autocomplete="name" required></label>
+            <label class="field" for="b-phone"><span>رقم الموبايل</span><input id="b-phone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" required></label>
+            <label class="field" for="b-notes"><span>ملاحظات (اختياري)</span><textarea id="b-notes" name="notes" placeholder="مثلاً: عندي وجع في الضرس الشمال، أو أول زيارة"></textarea></label>
+          </div>
+
+          <div class="bstep" data-step="6" hidden>
+            <div class="bsum" id="bSum"></div>
+            <p class="note" style="margin-top:12px">الموعد طلب حجز، ومش محجوز غير لما العيادة تأكده وترد عليك.</p>
+          </div>
+
+          <p class="err" id="bookErr" role="alert">كمّل البيانات المطلوبة الأول.</p>
+          <div class="bnav">
+            <button class="btn btn-ghost" type="button" id="bPrev" hidden>السابق</button>
+            <button class="btn btn-blue" type="button" id="bNext">التالي</button>
+            <button class="btn btn-wa" type="submit" id="bSend" hidden>ابعت على واتساب</button>
+          </div>
           <div class="ok" id="bookOk"><b>الطلب اتبعت.</b> فتحنا لك واتساب برسالة الحجز. الميعاد <b>مش مؤكد</b> غير لما العيادة توافق وترد عليك، وهنكلمك خلال ساعة في مواعيد العمل.</div>
-          <p class="note">الحجز مش نهائي غير بعد تأكيد العيادة.</p>
         </form>
         <div class="info reveal">
           <div class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>العنوان</b><span>9 شارع 216، دجلة، المعادي، القاهرة<br>الدور التاني، فيه أسانسير</span></div></div>
@@ -345,29 +361,69 @@ a.card:hover{transform:translateY(-3px);border-color:#bcd8e8;box-shadow:var(--sh
 (function(){
   var f=document.getElementById('bookForm'); if(!f) return;
   var err=document.getElementById('bookErr'), warn=document.getElementById('fridayWarn'), ok=document.getElementById('bookOk');
-  var d=f.querySelector('#b-date');
+  var sum=document.getElementById('bSum'), label=document.getElementById('bStepLabel');
+  var dots=[].slice.call(document.querySelectorAll('#bProg .dot'));
+  var steps=[].slice.call(f.querySelectorAll('.bstep'));
+  var prev=document.getElementById('bPrev'), next=document.getElementById('bNext'), send=document.getElementById('bSend');
+  var d=f.querySelector('#b-date'), doc=f.querySelector('#b-doctor'), svc=f.querySelector('#b-service');
+  var names=['الخدمة','الدكتور','اليوم','الفترة','بياناتك','الملخص'];
+  var cur=0;
   function iso(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
   function p2(v){var a=(v||'').split('-');if(a.length!==3)return null;var x=new Date(+a[0],+a[1]-1,+a[2]);return isNaN(x.getTime())?null:x}
   function fri(v){var x=p2(v);return x?x.getDay()===5:false}
   function past(v){var x=p2(v);if(!x)return false;var t=new Date();t.setHours(0,0,0,0);return x<t}
   function pretty(v){var x=p2(v);if(!x)return v;try{return x.toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'})}catch(e){return v}}
+  function fail(msg,el){err.textContent=msg;err.classList.add('show');if(el&&el.focus)el.focus()}
   if(d){d.min=iso(new Date());var ch=function(){warn.classList.toggle('show',fri(d.value))};d.addEventListener('change',ch);d.addEventListener('input',ch)}
+  function build(){
+    var sl=f.querySelector('input[name=slot]:checked');
+    var rows=[['الخدمة',svc.value],['الدكتور',doc.value],['اليوم',d.value?pretty(d.value):''],['الفترة',sl?sl.value:''],['الاسم',(f.querySelector('#b-name').value||'').trim()],['الموبايل',(f.querySelector('#b-phone').value||'').trim()]];
+    var nt=(f.querySelector('#b-notes').value||'').trim(); if(nt) rows.push(['ملاحظات',nt]);
+    sum.innerHTML='<dl class="bsum-list">'+rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'}).join('')+'</dl>';
+  }
+  function show(i){
+    cur=i;
+    steps.forEach(function(s,k){s.hidden=(k!==i)});
+    dots.forEach(function(x,k){x.className='dot'+(k<=i?' on':'')});
+    label.textContent='الخطوة '+(i+1)+' من '+steps.length+' · '+names[i];
+    prev.hidden=(i===0); next.hidden=(i===steps.length-1); send.hidden=(i!==steps.length-1);
+    if(i===steps.length-1) build();
+    err.classList.remove('show');
+    try{f.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
+  }
+  function valid(i){
+    if(i===2){
+      if(!d.value){fail('اختار اليوم اللي يناسبك.',d);return false}
+      if(past(d.value)){fail('اختار يوم من النهاردة ورايح.',d);return false}
+      if(fri(d.value)){warn.classList.add('show');fail('الجمعة العيادة مقفولة. اختار يوم تاني.',d);return false}
+    }
+    if(i===4){
+      var n=(f.querySelector('#b-name').value||'').trim(), ph=(f.querySelector('#b-phone').value||'').trim();
+      if(n.length<2){fail('اكتب الاسم (حرفين على الأقل).',f.querySelector('#b-name'));return false}
+      if(ph.replace(/\D/g,'').length<8){fail('اكتب رقم موبايل صحيح.',f.querySelector('#b-phone'));return false}
+    }
+    return true;
+  }
+  next.addEventListener('click',function(){ if(!valid(cur))return; show(Math.min(cur+1,steps.length-1)); });
+  prev.addEventListener('click',function(){ show(Math.max(cur-1,0)); });
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
+    if(cur!==steps.length-1){show(steps.length-1);return}
     var n=(f.querySelector('#b-name').value||'').trim(), ph=(f.querySelector('#b-phone').value||'').trim();
     var dt=(d.value||'').trim(), sl=f.querySelector('input[name=slot]:checked'), nt=(f.querySelector('#b-notes').value||'').trim();
-    if(n.length<2||ph.replace(/\D/g,'').length<8||!dt){err.textContent='اكتب الاسم ورقم الموبايل واختار اليوم الأول.';err.classList.add('show');(n.length<2?f.querySelector('#b-name'):(ph.replace(/\D/g,'').length<8?f.querySelector('#b-phone'):d)).focus();return}
-    if(past(dt)){err.textContent='اختار يوم من النهاردة ورايح.';err.classList.add('show');d.focus();return}
-    if(fri(dt)){err.classList.remove('show');warn.classList.add('show');d.focus();return}
-    err.classList.remove('show');warn.classList.remove('show');
-    var lines=['طلب حجز ميعاد، '+document.title.split('·')[0].trim(),'الاسم: '+n,'الموبايل: '+ph,'الخدمة: '+f.querySelector('#b-service').value,'اليوم: '+pretty(dt)];
+    if(n.length<2||ph.replace(/\D/g,'').length<8||!dt){show(4);fail('كمّل الاسم ورقم الموبايل واليوم.');return}
+    if(past(dt)){show(2);fail('اختار يوم من النهاردة ورايح.',d);return}
+    if(fri(dt)){show(2);warn.classList.add('show');fail('الجمعة العيادة مقفولة. اختار يوم تاني.',d);return}
+    var lines=['طلب حجز ميعاد، '+document.title.split('·')[0].trim(),'الاسم: '+n,'الموبايل: '+ph,'الخدمة: '+svc.value];
+    if(doc.value&&doc.value!=='أي دكتور متاح')lines.push('الدكتور: '+doc.value);
+    lines.push('اليوم: '+pretty(dt));
     if(sl)lines.push('الميعاد: '+sl.value);
     if(nt)lines.push('ملاحظات: '+nt);
     window.open('https://wa.me/201104195812?text='+encodeURIComponent(lines.join('\n')),'_blank');
     ok.classList.add('show');
     ok.scrollIntoView({block:'center',behavior:'smooth'});
-    f.reset();
   });
+  show(0);
 })();
 </script>
 <script src="assets/site.js" defer></script>
