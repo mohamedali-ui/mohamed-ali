@@ -130,3 +130,17 @@ p{text-wrap:pretty}
 .steps .step p{font-size:.9rem;color:var(--muted);line-height:1.75;margin:0}
 @media(max-width:980px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.steps{grid-template-columns:1fr}}
+
+/* ---------- أزرار عائمة: اتصال + واتساب على الموبايل ---------- */
+.ps-call,.ps-wa-m{position:fixed;inset-inline-end:16px;z-index:72;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;text-decoration:none;box-shadow:0 16px 32px -16px rgba(8,29,41,.6);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.ps-call{background:#fff;color:var(--blue);border:1.5px solid var(--line-2)}
+.ps-call:hover{transform:translateY(-2px);border-color:var(--blue)}
+.ps-wa-m{background:var(--wa);color:#fff;display:none}
+@media(min-width:761px){
+  .ps-call{bottom:86px;width:48px;height:48px}
+  .ps-wa-m{display:none !important}
+}
+@media(max-width:760px){
+  .ps-call{bottom:calc(76px + env(safe-area-inset-bottom) + 74px);width:46px;height:46px}
+  .ps-wa-m{display:grid;bottom:calc(76px + env(safe-area-inset-bottom) + 14px);width:52px;height:52px}
+}
