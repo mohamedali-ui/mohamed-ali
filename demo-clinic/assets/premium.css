@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Pearl Smile · طبقة التحسين البصري (Premium layer)
+   ملف إضافي بيتحمّل بعد الستايل الداخلي لكل صفحة.
+   كل اللي هنا تنسيق فقط: مفيش أي عنصر بيتشال ومفيش أي وظيفة بتتغير.
+   ========================================================================== */
+
+:root{
+  --ink:#081d29;
+  --ink-2:#12303f;
+  --muted:#56707f;
+  --line:#dbe8f0;
+  --line-2:#c6dced;
+  --blue:#0b6f9c;
+  --blue-d:#08567a;
+  --blue-soft:#e9f4fa;
+  --sky:#2ea8cd;
+  --sky-soft:#e7f7fc;
+  --gold:#b98b4a;
+  --r:24px;
+  --r-sm:16px;
+  --shadow-s:0 2px 8px -4px rgba(8,29,41,.10);
+  --shadow:0 24px 60px -42px rgba(8,29,41,.55);
+  --shadow-lift:0 30px 70px -40px rgba(8,29,41,.45), 0 2px 6px -2px rgba(8,29,41,.06);
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+/* ---------- typography rhythm ---------- */
+body{letter-spacing:.1px}
+h1,h2,h3{letter-spacing:-.4px;text-wrap:balance}
+h1{line-height:1.18}
+h2{line-height:1.28}
+p{text-wrap:pretty}
+.lead{font-size:1.03rem;line-height:1.85;color:var(--muted)}
+.eyebrow{letter-spacing:.9px;font-size:.78rem;text-transform:uppercase}
+.eyebrow::before{width:22px;height:2px;background:linear-gradient(90deg,var(--sky),var(--blue))}
+.sec{padding-block:clamp(52px,8vw,104px)}
+.sec-head{max-width:46rem;margin-bottom:clamp(28px,4vw,48px)}
+
+/* ---------- header ---------- */
+.head{background:rgba(255,255,255,.86);border-bottom:1px solid rgba(198,220,237,.7);box-shadow:0 1px 0 rgba(8,29,41,.02)}
+.head-in{padding-block:12px}
+.brand-text strong{font-size:1.06rem;letter-spacing:-.2px}
+.brand-text small{letter-spacing:1.6px;font-size:.62rem}
+.nav{gap:20px}
+.nav a{font-size:.88rem;transition:color .2s var(--ease),border-color .2s var(--ease)}
+.nav a.on{border-bottom-width:2px}
+
+/* ---------- buttons ---------- */
+.btn{transition:transform .22s var(--ease),background-color .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease),color .22s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -16px rgba(11,111,156,.75)}
+.btn:active{transform:translateY(0)}
+.btn-blue{background:linear-gradient(180deg,#0f7dab,var(--blue));box-shadow:0 10px 24px -18px rgba(11,111,156,.9)}
+.btn-blue:hover{background:linear-gradient(180deg,#1189ba,var(--blue-d))}
+.btn-wa{background:linear-gradient(180deg,#22b25c,#1a9a4d);box-shadow:0 10px 24px -18px rgba(26,154,77,.9)}
+.btn-ghost{background:#fff;border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue);background:#fff}
+.btn:focus-visible,.nav a:focus-visible,.card:focus-visible{outline:3px solid rgba(46,168,205,.45);outline-offset:3px}
+
+/* ---------- cards ---------- */
+.card{border-radius:var(--r);border-color:var(--line);box-shadow:var(--shadow-s);transition:transform .28s var(--ease),border-color .28s var(--ease),box-shadow .28s var(--ease)}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--line-2);box-shadow:var(--shadow-lift)}
+.card h3{font-size:1.06rem;letter-spacing:-.2px}
+.card p{color:var(--muted);line-height:1.8}
+.card .ic{border-radius:14px;box-shadow:inset 0 0 0 1px rgba(198,220,237,.6)}
+.card .more{font-weight:700;color:var(--blue);font-size:.88rem}
+.card .more::after{content:" ←";transition:margin-inline-start .22s var(--ease)}
+.card:hover .more::after{margin-inline-start:4px}
+[dir="ltr"] .card .more::after{content:" →"}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(180deg,#f2fafd 0%,#fbfeff 55%,#fff 100%)}
+.hero h1{letter-spacing:-.8px}
+.hero .lead{font-size:1.06rem}
+.hero-card{border-radius:26px;box-shadow:0 40px 80px -50px rgba(8,29,41,.55)}
+.facts li{position:relative;padding-inline-start:14px}
+.facts li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--sky)}
+
+/* ---------- faq ---------- */
+.faq details{transition:border-color .22s var(--ease),box-shadow .22s var(--ease),background-color .22s var(--ease)}
+.faq details:hover{border-color:var(--line-2)}
+.faq details[open]{box-shadow:var(--shadow-s)}
+
+/* ---------- tables / prose ---------- */
+.prose p,.prose li{line-height:1.95}
+
+/* ---------- footer ---------- */
+.foot{background:linear-gradient(180deg,#0a2434,#081d29)}
+
+/* ---------- back to top + scroll progress (بيتضافوا بالجافاسكريبت) ---------- */
+.ps-progress{position:fixed;inset-inline:0;top:0;height:3px;z-index:120;background:transparent;pointer-events:none}
+.ps-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--blue));transition:width .12s linear}
+.ps-top{position:fixed;inset-inline-start:16px;bottom:88px;z-index:70;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:rgba(255,255,255,.96);backdrop-filter:blur(8px);color:var(--blue);display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow-s);transition:transform .2s var(--ease),opacity .2s var(--ease)}
+.ps-top.show{display:flex}
+.ps-top:hover{transform:translateY(-3px);border-color:var(--blue)}
+@media(min-width:761px){.ps-top{bottom:26px;inset-inline-start:26px}}
+
+/* ---------- motion ---------- */
+.reveal{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .card:hover,.btn:hover{transform:none}
+}
+
+/* ---------- mobile polish ---------- */
+@media(max-width:760px){
+  .head-in{padding-block:10px}
+  .nav{gap:16px;font-size:.84rem}
+  .card{padding:20px}
+  .hero-card{border-radius:22px}
+  .sec{padding-block:clamp(40px,9vw,64px)}
+  .btn{padding:.95em 1.3em}
+  .ps-top{width:42px;height:42px;bottom:96px}
+}
