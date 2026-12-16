@@ -425,7 +425,8 @@ a.card:hover{transform:translateY(-3px);border-color:#bcd8e8;box-shadow:var(--sh
     lines.push('اليوم: '+pretty(dt));
     if(sl)lines.push('الميعاد: '+sl.value);
     if(nt)lines.push('ملاحظات: '+nt);
-    var dkey=(doc.value==='د. سارة عبد الرحمن')?'sara':(doc.value==='د. كريم فؤاد')?'karim':(doc.value==='أ. منى سعيد')?'mona':'general';
+    var dv=doc.value||'';
+    var dkey=(dv.indexOf('سارة')>-1||dv.indexOf('Sara')>-1)?'sara':(dv.indexOf('كريم')>-1||dv.indexOf('Karim')>-1)?'karim':(dv.indexOf('منى')>-1||dv.indexOf('Mona')>-1)?'mona':'general';
     var waUrl=(window.pearlWa?window.pearlWa(dkey,lines.join('\n')):'https://wa.me/201104195812?text='+encodeURIComponent(lines.join('\n')));
     window.open(waUrl,'_blank');
     ok.classList.add('show');
