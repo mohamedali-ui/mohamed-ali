@@ -322,7 +322,7 @@ a.card:hover{transform:translateY(-3px);border-color:#bcd8e8;box-shadow:var(--sh
             <button class="btn btn-blue" type="button" id="bNext">التالي</button>
             <button class="btn btn-wa" type="submit" id="bSend" hidden>ابعت على واتساب</button>
           </div>
-          <div class="ok" id="bookOk"><b>الطلب اتبعت.</b> فتحنا لك واتساب برسالة الحجز. الميعاد <b>مش مؤكد</b> غير لما العيادة توافق وترد عليك، وهنكلمك خلال ساعة في مواعيد العمل.</div>
+          <div class="ok" id="bookOk"><b>اتفتح لك واتساب.</b> الرسالة جاهزة هناك، اضغط إرسال جوه واتساب عشان الطلب يوصلنا. الميعاد <b>مش مؤكد</b> غير لما العيادة توافق وترد عليك.</div>
         </form>
         <div class="info reveal">
           <div class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>العنوان</b><span>9 شارع 216، دجلة، المعادي، القاهرة<br>الدور التاني، فيه أسانسير</span></div></div>
@@ -395,7 +395,7 @@ a.card:hover{transform:translateY(-3px);border-color:#bcd8e8;box-shadow:var(--sh
   function past(v){var x=p2(v);if(!x)return false;var t=new Date();t.setHours(0,0,0,0);return x<t}
   function pretty(v){var x=p2(v);if(!x)return v;try{return x.toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'})}catch(e){return v}}
   function fail(msg,el){err.textContent=msg;err.classList.add('show');if(el&&el.focus)el.focus()}
-  if(d){d.min=iso(new Date());var ch=function(){warn.classList.toggle('show',fri(d.value))};d.addEventListener('change',ch);d.addEventListener('input',ch)}
+  if(d){d.min=iso(new Date());var ch=function(){var isFri=fri(d.value);warn.classList.toggle('show',isFri);if(past(d.value)){fail('اختار يوم من النهاردة ورايح.',d)}else if(err.classList.contains('show')&&err.textContent.indexOf('النهاردة')>-1){err.classList.remove('show')}};d.addEventListener('change',ch);d.addEventListener('input',ch)}
   function build(){
     var sl=f.querySelector('input[name=slot]:checked');
     var rows=[['الخدمة',svc.value],['الدكتور',doc.value],['اليوم',d.value?pretty(d.value):''],['الفترة',sl?sl.value:''],['الاسم',(f.querySelector('#b-name').value||'').trim()],['الموبايل',(f.querySelector('#b-phone').value||'').trim()]];
