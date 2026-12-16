@@ -300,7 +300,7 @@ a.card:hover{transform:translateY(-3px);border-color:#bcd8e8;box-shadow:var(--sh
 
           <div class="bstep" data-step="4" hidden>
             <div class="field"><span>الفترة اللي تناسبك</span>
-              <div class="slots" role="radiogroup" aria-label="فترة الميعاد"><label class="slot"><input type="radio" name="slot" value="من 10 لـ 12"><span>10-12</span></label><label class="slot"><input type="radio" name="slot" value="من 12 لـ 2"><span>12-2</span></label><label class="slot"><input type="radio" name="slot" value="من 2 لـ 4"><span>2-4</span></label><label class="slot"><input type="radio" name="slot" value="من 4 لـ 6" checked><span>4-6</span></label><label class="slot"><input type="radio" name="slot" value="من 6 لـ 9"><span>6-9</span></label></div>
+              <div class="slots" role="radiogroup" aria-label="فترة الميعاد"><label class="slot"><input type="radio" name="slot" value="من 10 لـ 12"><span>10-12</span></label><label class="slot"><input type="radio" name="slot" value="من 12 لـ 2"><span>12-2</span></label><label class="slot"><input type="radio" name="slot" value="من 2 لـ 4"><span>2-4</span></label><label class="slot"><input type="radio" name="slot" value="من 4 لـ 6"><span>4-6</span></label><label class="slot"><input type="radio" name="slot" value="من 6 لـ 9"><span>6-9</span></label></div>
             </div>
             <p class="hint">الفترات دي تفضيل مش تأكيد. العيادة بترد وتأكد الفترة النهائية.</p>
           </div>
@@ -400,7 +400,14 @@ a.card:hover{transform:translateY(-3px);border-color:#bcd8e8;box-shadow:var(--sh
     var sl=f.querySelector('input[name=slot]:checked');
     var rows=[['الخدمة',svc.value],['الدكتور',doc.value],['اليوم',d.value?pretty(d.value):''],['الفترة',sl?sl.value:''],['الاسم',(f.querySelector('#b-name').value||'').trim()],['الموبايل',(f.querySelector('#b-phone').value||'').trim()]];
     var nt=(f.querySelector('#b-notes').value||'').trim(); if(nt) rows.push(['ملاحظات',nt]);
-    sum.innerHTML='<dl class="bsum-list">'+rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'}).join('')+'</dl>';
+    var dl=document.createElement('dl'); dl.className='bsum-list';
+    rows.forEach(function(r){
+      var box=document.createElement('div');
+      var dt=document.createElement('dt'); dt.textContent=r[0];
+      var dd=document.createElement('dd'); dd.textContent=r[1];
+      box.appendChild(dt); box.appendChild(dd); dl.appendChild(box);
+    });
+    sum.textContent=''; sum.appendChild(dl);
   }
   function show(i){
     cur=i;
@@ -418,6 +425,9 @@ a.card:hover{transform:translateY(-3px);border-color:#bcd8e8;box-shadow:var(--sh
       if(past(d.value)){fail('اختار يوم من النهاردة ورايح.',d);return false}
       if(fri(d.value)){warn.classList.add('show');fail('الجمعة العيادة مقفولة. اختار يوم تاني.',d);return false}
     }
+    if(i===3){
+      if(!f.querySelector('input[name=slot]:checked')){fail('اختار فترة الميعاد اللي تناسبك.',f.querySelector('input[name=slot]'));return false}
+    }
     if(i===4){
       var n=(f.querySelector('#b-name').value||'').trim(), ph=(f.querySelector('#b-phone').value||'').trim();
       if(n.length<2){fail('اكتب الاسم (حرفين على الأقل).',f.querySelector('#b-name'));return false}
@@ -433,6 +443,7 @@ a.card:hover{transform:translateY(-3px);border-color:#bcd8e8;box-shadow:var(--sh
     var n=(f.querySelector('#b-name').value||'').trim(), ph=(f.querySelector('#b-phone').value||'').trim();
     var dt=(d.value||'').trim(), sl=f.querySelector('input[name=slot]:checked'), nt=(f.querySelector('#b-notes').value||'').trim();
     if(n.length<2||ph.replace(/\D/g,'').length<8||!dt){show(4);fail('كمّل الاسم ورقم الموبايل واليوم.');return}
+    if(!sl){show(3);fail('اختار فترة الميعاد اللي تناسبك.');return}
     if(past(dt)){show(2);fail('اختار يوم من النهاردة ورايح.',d);return}
     if(fri(dt)){show(2);warn.classList.add('show');fail('الجمعة العيادة مقفولة. اختار يوم تاني.',d);return}
     var lines=['طلب حجز ميعاد في عيادة بيرل سمايل،','الاسم: '+n,'الموبايل: '+ph,'الخدمة: '+svc.value];
