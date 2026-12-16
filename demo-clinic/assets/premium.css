@@ -185,7 +185,6 @@ p{text-wrap:pretty}
 .nav .lang:hover{background:var(--blue-soft);border-color:var(--blue)}
 @media(max-width:980px){.nav .lang{margin-top:6px}}
 @media(max-width:980px){
-  .nav{flex-wrap:wrap;overflow-x:visible;row-gap:6px}
   .nav .lang{display:inline-flex;align-items:center;margin-top:0;order:-1}
 }
 
