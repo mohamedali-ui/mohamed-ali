@@ -256,5 +256,5 @@ p{text-wrap:pretty}
 /* صفحة الحجز: الزراير العائمة مبتغطيش زرار «التالي» على الموبايل */
 @media(max-width:760px){
   body.bookpg .ps-wa-m{display:none}
-  body.bookpg .ps-call{bottom:calc(76px + env(safe-area-inset-bottom) + 14px)}
+  body.bookpg .ps-call{display:none}
 }
