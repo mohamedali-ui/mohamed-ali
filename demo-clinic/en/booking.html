@@ -20,6 +20,9 @@
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys43PWrfQ.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCRXMR5Kw.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys93PU.woff2" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -235,6 +238,10 @@ a.card:hover{transform:translateY(-3px);border-color:#bcd8e8;box-shadow:var(--sh
 <link rel="alternate" hreflang="ar" href="https://mohamedali-ui.github.io/mohamed-ali/demo-clinic/booking.html">
 <link rel="alternate" hreflang="en" href="https://mohamedali-ui.github.io/mohamed-ali/demo-clinic/en/booking.html">
 <link rel="alternate" hreflang="x-default" href="https://mohamedali-ui.github.io/mohamed-ali/demo-clinic/booking.html">
+<style>
+/* Above-the-fold content shows immediately instead of waiting for the reveal animation, for mobile LCP */
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -334,7 +341,12 @@ a.card:hover{transform:translateY(-3px);border-color:#bcd8e8;box-shadow:var(--sh
         </ol>
         <p class="recv-note"><b>Severe pain?</b>Call the same number and tell reception it is an emergency. We take emergencies the same day when a slot is free.<br><b>First visit?</b>Bring your national ID, your insurance card if you have one, and any old X-rays or prescriptions.</p>
       </div>
-      <div class="map reveal" style="margin-top:clamp(16px,2.4vw,26px);min-height:380px"><iframe title="Map of the clinic location" src="https://www.google.com/maps?q=29.9602,31.2569&amp;z=15&amp;hl=ar&amp;output=embed" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <div class="map reveal" style="margin-top:clamp(16px,2.4vw,26px);min-height:380px;display:flex;align-items:center;justify-content:center;text-align:center">
+        <div style="padding:26px">
+          <p style="margin:0 0 14px;color:var(--muted)">The map loads from Google. Tap the button to show it here.</p>
+          <button type="button" class="btn btn-blue" id="mapLoad" aria-controls="mapBox">Show the map</button>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -440,5 +452,12 @@ a.card:hover{transform:translateY(-3px);border-color:#bcd8e8;box-shadow:var(--sh
 </script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/clinic-config.js"></script>
+<script>
+/* The map loads on click only, for mobile speed */
+(function(){var b=document.getElementById('mapLoad');if(!b)return;
+b.addEventListener('click',function(){var box=b.closest('.map');
+box.innerHTML='<iframe title="Map of the clinic location" src="https://www.google.com/maps?q=29.9602,31.2569&z=15&hl=ar&output=embed" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="display:block;width:100%;height:100%;min-height:360px;border:0"></iframe>';
+box.style.display='block';});})();
+</script>
 </body>
 </html>
