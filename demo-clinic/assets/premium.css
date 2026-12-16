@@ -197,3 +197,9 @@ p{text-wrap:pretty}
   .head-in{min-height:0}
   .nav{min-height:32px}
 }
+
+/* إصلاح تجاوز أفقي: لينك التخطي كان بيزق الصفحة 9999px في الاتجاه العربي */
+.skip{inset-inline-start:12px;left:auto;top:-120px}
+.skip:focus{top:12px;inset-inline-start:12px}
+/* منع الناف بار إنه يوسّع الصفحة على المقاسات المتوسطة */
+.nav{min-width:0}
