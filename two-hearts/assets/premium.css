@@ -252,3 +252,9 @@ p{text-wrap:pretty}
 }
 @media(max-width:761px){.brand-logo{height:30px}}
 @media(max-width:380px){.brand-logo{height:26px}.foot-logo{height:30px}}
+
+/* صفحة الحجز: الزراير العائمة مبتغطيش زرار «التالي» على الموبايل */
+@media(max-width:760px){
+  body.bookpg .ps-wa-m{display:none}
+  body.bookpg .ps-call{bottom:calc(76px + env(safe-area-inset-bottom) + 14px)}
+}
