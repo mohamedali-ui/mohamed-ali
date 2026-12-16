@@ -420,7 +420,7 @@ a.card:hover{transform:translateY(-3px);border-color:#bcd8e8;box-shadow:var(--sh
     if(n.length<2||ph.replace(/\D/g,'').length<8||!dt){show(4);fail('كمّل الاسم ورقم الموبايل واليوم.');return}
     if(past(dt)){show(2);fail('اختار يوم من النهاردة ورايح.',d);return}
     if(fri(dt)){show(2);warn.classList.add('show');fail('الجمعة العيادة مقفولة. اختار يوم تاني.',d);return}
-    var lines=['طلب حجز ميعاد، '+document.title.split('·')[0].trim(),'الاسم: '+n,'الموبايل: '+ph,'الخدمة: '+svc.value];
+    var lines=['طلب حجز ميعاد في عيادة بيرل سمايل،','الاسم: '+n,'الموبايل: '+ph,'الخدمة: '+svc.value];
     if(doc.value&&doc.value!=='أي دكتور متاح')lines.push('الدكتور: '+doc.value);
     lines.push('اليوم: '+pretty(dt));
     if(sl)lines.push('الميعاد: '+sl.value);
