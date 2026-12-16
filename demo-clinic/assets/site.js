@@ -41,6 +41,37 @@
 
 
 
+
+  /* شاشة افتتاحية في الرئيسية: مرة واحدة في الزيارة، أقل من ثانية، وبتتشال بأي تفاعل */
+  try {
+    var sp = document.getElementById('psSplash');
+    if (sp) {
+      var seen = false;
+      try { seen = sessionStorage.getItem('ps_splash_seen') === '1'; } catch (e) {}
+      if (seen) {
+        if (sp.parentNode) sp.parentNode.removeChild(sp);
+      } else {
+        try { sessionStorage.setItem('ps_splash_seen', '1'); } catch (e) {}
+        var done = false;
+        var hideSplash = function () {
+          if (done) return;
+          done = true;
+          sp.className = 'splash out';
+          setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 420);
+        };
+        var reduce = false;
+        try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+        if (reduce) { hideSplash(); }
+        else {
+          setTimeout(hideSplash, 700);
+          sp.addEventListener('click', hideSplash);
+          window.addEventListener('scroll', hideSplash, { passive: true, once: true });
+          document.addEventListener('keydown', hideSplash, { once: true });
+        }
+      }
+    }
+  } catch (e) {}
+
   /* كل لينكات الواتساب بتقرأ الرقم من clinic-config.js */
   try {
     var waLinks = document.querySelectorAll('a[data-wa]');
