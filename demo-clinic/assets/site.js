@@ -57,13 +57,13 @@
           if (done) return;
           done = true;
           sp.className = 'splash out';
-          setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 420);
+          setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 260);
         };
         var reduce = false;
         try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
         if (reduce) { hideSplash(); }
         else {
-          setTimeout(hideSplash, 700);
+          setTimeout(hideSplash, 620);
           sp.addEventListener('click', hideSplash);
           window.addEventListener('scroll', hideSplash, { passive: true, once: true });
           document.addEventListener('keydown', hideSplash, { once: true });
