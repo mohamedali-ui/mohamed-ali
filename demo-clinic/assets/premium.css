@@ -175,3 +175,7 @@ p{text-wrap:pretty}
 .galimg figcaption{font-size:.76rem;color:var(--muted);padding:9px 12px;border-top:1px solid var(--line);text-align:center}
 .member .mimg{width:100%;height:auto;display:block;aspect-ratio:600/760;object-fit:cover;border-radius:14px}
 .gal button img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:14px}
+
+/* ---------- مراحل العلاج داخل صفحات الخدمات ---------- */
+.prose .steps{margin-top:30px;grid-template-columns:repeat(2,1fr)}
+@media(max-width:600px){.prose .steps{grid-template-columns:1fr}}
