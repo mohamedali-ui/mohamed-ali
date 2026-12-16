@@ -177,6 +177,7 @@
 <div class="mbar"><a class="btn btn-blue" href="booking.html">احجز موعدك</a></div>
 <script>
 (function(){
+  document.documentElement.className+=' js';
   var els=document.querySelectorAll('.reveal');
   if(!('IntersectionObserver' in window)){Array.prototype.forEach.call(els,function(e){e.classList.add('in')});return}
   var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});

@@ -185,8 +185,9 @@ a.card:hover{transform:translateY(-3px);border-color:#DCC0C6;box-shadow:var(--sh
 .fab{position:fixed;inset-inline-end:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(31,168,85,.8);z-index:70;text-decoration:none}
 .fab:hover{background:var(--wa-d)}
 .mbar{display:none}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
+.reveal{transition:opacity .6s ease,transform .6s ease}
+html.js .reveal{opacity:0;transform:translateY(14px)}
+html.js .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media(max-width:980px){
  .hero-in{grid-template-columns:1fr}
