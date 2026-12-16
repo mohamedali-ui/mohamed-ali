@@ -40,6 +40,20 @@
   update();
 
 
+
+  /* كل لينكات الواتساب بتقرأ الرقم من clinic-config.js */
+  try {
+    var waLinks = document.querySelectorAll('a[data-wa]');
+    for (var w = 0; w < waLinks.length; w++) {
+      var el = waLinks[w];
+      var key = el.getAttribute('data-wa') || 'general';
+      var txt = el.getAttribute('data-wa-msg') || el.getAttribute('data-msg') || '';
+      if (window.pearlWa) el.href = window.pearlWa(key, txt || undefined);
+      el.target = '_blank';
+      el.rel = 'noopener';
+    }
+  } catch (e) {}
+
   /* زرار قائمة الموبايل: بيفتح ويقفل لينكات الناف بار */
   try {
     var nav = document.querySelector('.nav');
