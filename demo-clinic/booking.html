@@ -425,7 +425,9 @@ a.card:hover{transform:translateY(-3px);border-color:#bcd8e8;box-shadow:var(--sh
     lines.push('اليوم: '+pretty(dt));
     if(sl)lines.push('الميعاد: '+sl.value);
     if(nt)lines.push('ملاحظات: '+nt);
-    window.open('https://wa.me/201104195812?text='+encodeURIComponent(lines.join('\n')),'_blank');
+    var dkey=(doc.value==='د. سارة عبد الرحمن')?'sara':(doc.value==='د. كريم فؤاد')?'karim':(doc.value==='أ. منى سعيد')?'mona':'general';
+    var waUrl=(window.pearlWa?window.pearlWa(dkey,lines.join('\n')):'https://wa.me/201104195812?text='+encodeURIComponent(lines.join('\n')));
+    window.open(waUrl,'_blank');
     ok.classList.add('show');
     ok.scrollIntoView({block:'center',behavior:'smooth'});
   });
@@ -433,5 +435,6 @@ a.card:hover{transform:translateY(-3px);border-color:#bcd8e8;box-shadow:var(--sh
 })();
 </script>
 <script src="assets/site.js" defer></script>
+<script src="assets/clinic-config.js"></script>
 </body>
 </html>
