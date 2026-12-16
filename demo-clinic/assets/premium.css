@@ -208,3 +208,7 @@ p{text-wrap:pretty}
   .head-in{flex-wrap:wrap;row-gap:0}
   .nav{order:3;width:100%;margin:0;padding:6px 0 8px;overflow-x:auto;flex-wrap:nowrap;min-width:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 }
+
+/* عنوان h2 بشكل h3: ترتيب الهيدنجز يبقى صح من غير ما يتغير الشكل */
+.as-h3{font-size:1.06rem;font-weight:600;letter-spacing:-.2px;line-height:1.4}
+@media(max-width:600px){.as-h3{font-size:1rem}}
