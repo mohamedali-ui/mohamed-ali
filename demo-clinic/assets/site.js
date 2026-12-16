@@ -38,6 +38,19 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   update();
+
+  /* aria-current على لينك الصفحة الحالية */
+  try {
+    var here = location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
+    var navLinks = document.querySelectorAll('.nav a[href]');
+    for (var i = 0; i < navLinks.length; i++) {
+      var a = navLinks[i];
+      if (a.className && String(a.className).indexOf('lang') > -1) continue;
+      var u = new URL(a.getAttribute('href'), location.href);
+      var p = u.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
+      if (p === here) a.setAttribute('aria-current', 'page');
+    }
+  } catch (e) {}
 })();
 
 /* زر الاتصال المباشر + واتساب عائم على الموبايل (نفس الرقم الموجود في الفوتر) */
@@ -45,7 +58,9 @@
   'use strict';
   if (document.querySelector('.ps-call')) return;
   var PHONE = '+201104195812';
-  var WA = 'https://wa.me/201104195812?text=' + encodeURIComponent('أهلاً، عايز أحجز ميعاد في عيادة بيرل سمايل.');
+  var WA_NUM = (window.PEARL_NUMBERS && window.PEARL_NUMBERS.general) || '201104195812';
+  var WA_MSG = window.PEARL_DEFAULT_MSG || 'أهلاً، عايز أحجز ميعاد في عيادة بيرل سمايل.';
+  var WA = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(WA_MSG);
 
   var call = document.createElement('a');
   call.className = 'ps-call';
