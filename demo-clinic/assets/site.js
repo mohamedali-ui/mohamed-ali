@@ -39,6 +39,36 @@
   window.addEventListener('resize', onScroll);
   update();
 
+
+  /* زرار قائمة الموبايل: بيفتح ويقفل لينكات الناف بار */
+  try {
+    var nav = document.querySelector('.nav');
+    if (nav && !nav.querySelector('.nav-toggle')) {
+      var isEn = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+      var tgl = document.createElement('button');
+      tgl.type = 'button';
+      tgl.className = 'nav-toggle';
+      tgl.setAttribute('aria-expanded', 'false');
+      tgl.setAttribute('aria-label', isEn ? 'Menu' : 'القائمة');
+      tgl.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><span>' + (isEn ? 'Menu' : 'القائمة') + '</span>';
+      nav.insertBefore(tgl, nav.firstChild);
+      if (!nav.id) nav.id = 'siteNav';
+      tgl.setAttribute('aria-controls', nav.id);
+      tgl.addEventListener('click', function () {
+        var open = nav.classList.toggle('nav-open');
+        tgl.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      nav.addEventListener('click', function (e) {
+        var t = e.target;
+        while (t && t !== nav && t.tagName !== 'A') t = t.parentNode;
+        if (t && t.tagName === 'A') {
+          nav.classList.remove('nav-open');
+          tgl.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  } catch (e) {}
+
   /* aria-current على لينك الصفحة الحالية */
   try {
     var here = location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
