@@ -174,3 +174,4 @@ p{text-wrap:pretty}
 .galimg img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover}
 .galimg figcaption{font-size:.76rem;color:var(--muted);padding:9px 12px;border-top:1px solid var(--line);text-align:center}
 .member .mimg{width:100%;height:auto;display:block;aspect-ratio:600/760;object-fit:cover;border-radius:14px}
+.gal button img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:14px}
