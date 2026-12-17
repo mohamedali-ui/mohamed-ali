@@ -92,7 +92,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;mix
 </style>
 </head>
 <body>
-<audio id="bgm" loop playsinline preload="auto" webkit-playsinline></audio>
+<audio id="bgm" src="music.m4a" loop playsinline preload="auto" webkit-playsinline></audio>
 <canvas id="fx" aria-hidden="true"></canvas>
 <button id="soundTop" class="soundTop" type="button" aria-label="الموسيقى" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M4 9h3.2L12 5v14L7.2 15H4z"/><path d="M15.4 8.6a4.6 4.6 0 0 1 0 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 
@@ -354,10 +354,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;mix
       </svg>
     </div>
 
-    <div class="hint" id="hint">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M12 6l6 6-6 6"/></svg>
-      <span>اسحب الشريط</span>
-    </div>
   </div>
 </div>
 
@@ -366,43 +362,110 @@ const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
 
 const heartBox = $('heartBox'), bigline = $('bigline'), lyricsBox = $('lyrics');
-const vignette = $('vignette'), hint = $('hint');
+const vignette = $('vignette');
+/* the drag hint is gone from the page; keep its references inert */
+const hint = $('hint') || { classList: { add(){}, remove(){} }, style: {} };
 const ribbonSvg = $('ribbonSvg'), hit = $('ribbonHit');
 const bandL = $('bandL'), bandR = $('bandR');
 const loopL = $('loopL'), loopR = $('loopR');
 const tailL = $('tailL'), tailR = $('tailR'), knot = $('knot');
 
 /* ================= music ================= */
+/* The song has to start on the visitor's own gesture: on the first load, on a
+   reload, on a cached load, and again after the page has been left and come
+   back to.
+   1. the <audio> tag carries its src, so the file buffers while the page opens
+   2. play() is only ever asked for from inside a real gesture (the drag)
+   3. a refused play() is retried on the next gesture event, and a muted
+      play() (always allowed) opens the audio session if the file was still
+      loading when the finger lifted
+   4. coming back to a page that was left, the song is asked for again instead
+      of trusting the "already started" flag */
 const Music = (function(){
-  let el = null, started = false, muted = false;
+  let el = null, started = false, muted = false, wantPlay = false, trial = false;
   const VOL = 0.9;
+
   function ensure(){
     if (el) return el;
-    el = document.getElementById('bgm') || document.createElement('audio');
-    if (!el.parentNode) document.body.appendChild(el);
-    el.loop = true; el.volume = muted ? 0 : VOL;
-    el.setAttribute('playsinline', ''); el.setAttribute('webkit-playsinline', '');
+    el = document.getElementById('bgm');
+    if (!el){ el = document.createElement('audio'); el.id = 'bgm'; document.body.appendChild(el); }
+    el.loop = true;
+    el.muted = muted;
+    el.volume = muted ? 0 : VOL;
+    el.setAttribute('playsinline', '');
+    el.setAttribute('webkit-playsinline', '');
     el.preload = 'auto';
     if (!el.getAttribute('src')) el.src = 'music.m4a';
+    el.addEventListener('canplay', onCanPlay);
+    el.addEventListener('loadeddata', onCanPlay);
     return el;
   }
-  function tryPlay(){
+  /* true only when sound is actually coming out */
+  function audible(){
+    return !!el && !el.paused && !el.ended && !el.muted && el.volume > 0 && el.readyState >= 2;
+  }
+  function onCanPlay(){
+    if (wantPlay && !trial && !audible()) attempt();
+  }
+  /* one play attempt, called from inside the visitor's gesture */
+  function attempt(){
     const a = ensure();
-    const p = a.play();
-    if (p && p.catch) p.catch(function(){});
+    wantPlay = true;
+    let p = null;
+    try { p = a.play(); } catch (_) { p = null; }
+    if (!p || !p.then) return;
+    p.then(function(){ /* playing */ }, function(){
+      /* refused: the file was not ready yet, or the gesture had ended.
+         a muted element may always play, so use it to open the audio
+         session and unmute as soon as it is running */
+      if (trial) return;
+      trial = true;
+      try {
+        a.muted = true;
+        const q = a.play();
+        if (q && q.then) q.then(function(){ a.muted = muted; a.volume = muted ? 0 : VOL; trial = false; },
+                                function(){ trial = false; });
+        else trial = false;
+      } catch (_) { trial = false; }
+    });
   }
   function start(){
-    if (started) { if (el && el.paused) tryPlay(); return; }
-    started = true; tryPlay();
+    started = true;
+    if (!audible()) attempt();
+  }
+  /* the page was hidden, backgrounded or restored from the back/forward
+     cache: ask for the song again rather than trusting the flag that says
+     it once started */
+  function resume(){
+    if (!wantPlay) return;
+    const a = ensure();
+    if (a.paused || a.ended){ attempt(); return; }
+    const from = a.currentTime, at = Date.now();
+    const p = a.play();
+    if (!p || !p.then) return;
+    p.then(function(){
+      /* the element claims to be playing; check that the clock really moves,
+         because a media session that died while the page was away stays
+         silent while looking alive */
+      setTimeout(function(){
+        if (wantPlay && !a.paused && a.currentTime <= from + 0.02 && Date.now() - at >= 500){
+          try { a.pause(); a.currentTime = from; } catch (_) {}
+          attempt();
+        }
+      }, 700);
+    }, function(){ attempt(); });
   }
   function setMuted(m){
     muted = m;
-    if (el) { el.muted = m; el.volume = m ? 0 : VOL; }
-    if (!m && el && el.paused && started) tryPlay();
+    if (el){ el.muted = m; el.volume = m ? 0 : VOL; }
+    if (!m && started && el && (el.paused || el.ended)) attempt();
   }
   ['pointerdown','touchstart','click'].forEach(function(ev){
-    document.addEventListener(ev, function(){ if (started && el && el.paused) tryPlay(); }, { passive: true, capture: true });
+    document.addEventListener(ev, function(){ if (wantPlay && !trial && !audible()) attempt(); }, { passive: true, capture: true });
   });
+  addEventListener('pageshow', resume);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) resume(); });
+  ensure();
   return { start, setMuted, isMuted: () => muted, isStarted: () => started, element: () => ensure() };
 })();
 
@@ -717,6 +780,7 @@ let shownAt = 0;
 async function untie(){
   if (done) return;
   done = true;
+  Music.start();
   hint.classList.add('hide');
   const t0 = performance.now(), dur = 620;
   (function step(now){
