@@ -128,9 +128,48 @@ body{
 .controls.show .iconbtn{opacity:1;pointer-events:auto;transform:none}
 .iconbtn svg{width:18px;height:18px;fill:currentColor}
 @media (prefers-reduced-motion:reduce){.envelope,.clasp::after,.tap{animation:none}}
+
+/* ---------- passcode gate ---------- */
+.gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(120% 90% at 50% 12%, #fffdf9 0%, #f7f2ea 46%, #efe7db 100%);
+  transition:opacity .65s ease, transform .65s ease}
+.gate.gone{opacity:0;transform:scale(1.03);pointer-events:none}
+.gate-card{width:min(88vw,340px);padding:30px 24px 26px;border-radius:24px;text-align:center;
+  background:linear-gradient(180deg,#ffffff 0%,#fbf6f0 100%);
+  box-shadow:0 26px 50px -24px rgba(95,70,55,.42), 0 2px 6px -3px rgba(95,70,55,.18), inset 0 1px 0 #fff, 0 0 0 1px rgba(170,140,120,.22)}
+.gate-lock{width:52px;height:52px;margin:0 auto 14px;display:grid;place-items:center;border-radius:50%;
+  background:linear-gradient(180deg,#efe4f7,#e2d3ef);color:#7d5f9c;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.gate-title{margin:0 0 6px;font-family:'Amiri',Georgia,serif;font-weight:700;font-size:clamp(21px,5.6vw,25px);color:#6b4f8a}
+.gate-sub{margin:0 0 18px;font-size:14px;line-height:1.6;color:#8d7d90}
+.gate-form{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.gate-input{width:100%;box-sizing:border-box;padding:14px 10px;border-radius:14px;border:1px solid rgba(160,130,180,.4);
+  background:#fff;text-align:center;font-family:'Amiri',Georgia,serif;font-size:26px;letter-spacing:.5em;text-indent:.5em;color:#4f3b6b;
+  outline:none;transition:border-color .2s, box-shadow .2s}
+.gate-input::placeholder{color:#cbbdd4;letter-spacing:.5em;text-indent:.5em}
+.gate-input:focus{border-color:#9c88be;box-shadow:0 0 0 4px rgba(156,136,190,.18)}
+.gate-btn{border:0;border-radius:14px;padding:14px 18px;cursor:pointer;font-family:'Amiri',Georgia,serif;font-weight:700;
+  font-size:19px;color:#fff;background:linear-gradient(180deg,#a793c6,#8a72ad);
+  box-shadow:0 10px 20px -12px rgba(90,60,120,.8), inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s}
+.gate-btn:active{transform:scale(.97)}
+.gate-err{margin:14px 0 0;font-size:13.5px;color:#c2687c;opacity:0;transition:opacity .25s}
+.gate-err.show{opacity:1}
+.gate.shake .gate-card{animation:gateShake .45s ease}
+@keyframes gateShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 </style>
 </head>
 <body>
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="gate-lock"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div>
+    <p class="gate-title">هدية صغيرة</p>
+    <p class="gate-sub">اكتبي الكود عشان تفتحيها</p>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <input class="gate-input" id="gateInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" aria-label="الكود">
+      <button class="gate-btn" id="gateBtn" type="submit">افتح</button>
+    </form>
+    <p class="gate-err" id="gateErr">الكود مش مظبوط، جرّبي تاني</p>
+  </div>
+</div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <button id="soundTop" class="soundTop" type="button" aria-label="الصوت" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M4 9h3.2L12 5v14L7.2 15H4z"/><path d="M15.4 8.6a4.6 4.6 0 0 1 0 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
@@ -488,6 +527,37 @@ $('soundTop').addEventListener('click', (e) => {
 });
 
 window.__demo = { start: startShow, reveal, replay, music: Music, celebrate: Celebration };
+
+/* ---------------- passcode gate ---------------- */
+(function(){
+  const CODE = '1412';
+  const gate = $('gate'), form = $('gateForm'), input = $('gateInput'), err = $('gateErr');
+  let ok = false;
+  try { ok = sessionStorage.getItem('sisterGiftUnlocked') === '1'; } catch(e){}
+  function hide(){
+    gate.classList.add('gone');
+    setTimeout(function(){ gate.style.display = 'none'; }, 700);
+  }
+  if (ok){ gate.style.display = 'none'; return; }
+  function check(){
+    const v = (input.value || '').replace(/\D/g, '');
+    if (v === CODE){
+      try { sessionStorage.setItem('sisterGiftUnlocked', '1'); } catch(e){}
+      hide();
+    } else {
+      err.classList.add('show');
+      gate.classList.add('shake');
+      input.value = '';
+      setTimeout(function(){ gate.classList.remove('shake'); }, 460);
+    }
+  }
+  form.addEventListener('submit', function(e){ e.preventDefault(); check(); });
+  input.addEventListener('input', function(){
+    input.value = (input.value || '').replace(/\D/g, '').slice(0, 4);
+    err.classList.remove('show');
+    if (input.value.length === 4) check();
+  });
+})();
 </script>
 </body>
 </html>
