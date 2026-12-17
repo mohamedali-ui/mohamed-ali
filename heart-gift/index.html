@@ -81,20 +81,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;mix
   animation:nudge 1.9s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateX(3px)}50%{transform:translateX(-4px)}}
 
-/* ---------- speaker ---------- */
-.soundTop{position:fixed;top:14px;right:14px;z-index:60;width:44px;height:44px;display:grid;place-items:center;
-  border:0;border-radius:50%;background:rgba(255,255,255,.78);color:#9a5560;
-  box-shadow:0 6px 16px -8px rgba(95,45,45,.55), 0 0 0 1px rgba(190,150,150,.3);
-  -webkit-tap-highlight-color:transparent;cursor:pointer;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
-  transition:transform .15s ease}
-.soundTop:active{transform:scale(.94)}
-.soundTop.off{color:#c3a9a9}
 </style>
 </head>
 <body>
 <audio id="bgm" src="music.m4a" loop playsinline preload="auto" webkit-playsinline></audio>
 <canvas id="fx" aria-hidden="true"></canvas>
-<button id="soundTop" class="soundTop" type="button" aria-label="الموسيقى" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M4 9h3.2L12 5v14L7.2 15H4z"/><path d="M15.4 8.6a4.6 4.6 0 0 1 0 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 
 <div class="stage">
   <div class="scene" id="scene">
@@ -371,18 +362,15 @@ const loopL = $('loopL'), loopR = $('loopR');
 const tailL = $('tailL'), tailR = $('tailR'), knot = $('knot');
 
 /* ================= music ================= */
-/* The song has to start on the visitor's own gesture: on the first load, on a
-   reload, on a cached load, and again after the page has been left and come
-   back to.
-   1. the <audio> tag carries its src, so the file buffers while the page opens
-   2. play() is only ever asked for from inside a real gesture (the drag)
-   3. a refused play() is retried on the next gesture event, and a muted
-      play() (always allowed) opens the audio session if the file was still
-      loading when the finger lifted
-   4. coming back to a page that was left, the song is asked for again instead
-      of trusting the "already started" flag */
+/* The song has exactly one trigger: dragging the ribbon that opens the heart.
+   Nothing plays on load, while the file buffers, on a tap, or from anything
+   else - and the request is always made synchronously inside the drag's own
+   gesture, never after an await or a promise chain.
+   iOS Safari only accepts the end of a gesture (touchend / click) as the
+   moment a page may start audio, so letting go of the dragged ribbon asks for
+   the song again if the request made during the drag was refused. */
 const Music = (function(){
-  let el = null, started = false, muted = false, wantPlay = false, trial = false;
+  let el = null, armed = false, lastTry = 0;
   const VOL = 0.9;
 
   function ensure(){
@@ -390,83 +378,62 @@ const Music = (function(){
     el = document.getElementById('bgm');
     if (!el){ el = document.createElement('audio'); el.id = 'bgm'; document.body.appendChild(el); }
     el.loop = true;
-    el.muted = muted;
-    el.volume = muted ? 0 : VOL;
+    el.muted = false;
+    el.volume = VOL;
     el.setAttribute('playsinline', '');
     el.setAttribute('webkit-playsinline', '');
     el.preload = 'auto';
     if (!el.getAttribute('src')) el.src = 'music.m4a';
-    el.addEventListener('canplay', onCanPlay);
-    el.addEventListener('loadeddata', onCanPlay);
     return el;
   }
-  /* true only when sound is actually coming out */
-  function audible(){
-    return !!el && !el.paused && !el.ended && !el.muted && el.volume > 0 && el.readyState >= 2;
+  function playing(){
+    return !!el && !el.paused && !el.ended;
   }
-  function onCanPlay(){
-    if (wantPlay && !trial && !audible()) attempt();
-  }
-  /* one play attempt, called from inside the visitor's gesture */
-  function attempt(){
+  /* the only place the song is started: synchronous, with nothing awaited or
+     chained in front of play(), so it always lands inside the caller's
+     gesture */
+  function playNow(){
     const a = ensure();
-    wantPlay = true;
     let p = null;
     try { p = a.play(); } catch (_) { p = null; }
-    if (!p || !p.then) return;
-    p.then(function(){ /* playing */ }, function(){
-      /* refused: the file was not ready yet, or the gesture had ended.
-         a muted element may always play, so use it to open the audio
-         session and unmute as soon as it is running */
-      if (trial) return;
-      trial = true;
-      try {
-        a.muted = true;
-        const q = a.play();
-        if (q && q.then) q.then(function(){ a.muted = muted; a.volume = muted ? 0 : VOL; trial = false; },
-                                function(){ trial = false; });
-        else trial = false;
-      } catch (_) { trial = false; }
-    });
+    if (p && p.then) p.then(function(){}, function(){});
+    return p;
   }
+  /* called from the ribbon drag, and only from there */
   function start(){
-    started = true;
-    if (!audible()) attempt();
+    armed = true;
+    if (playing() || Date.now() - lastTry < 500) return;
+    lastTry = Date.now();
+    playNow();
   }
-  /* the page was hidden, backgrounded or restored from the back/forward
-     cache: ask for the song again rather than trusting the flag that says
-     it once started */
+  /* the heart is open and the page was hidden, backgrounded or restored from
+     the back/forward cache: ask for the song again rather than trusting the
+     element to still be alive */
   function resume(){
-    if (!wantPlay) return;
+    if (!armed) return;
     const a = ensure();
-    if (a.paused || a.ended){ attempt(); return; }
-    const from = a.currentTime, at = Date.now();
-    const p = a.play();
-    if (!p || !p.then) return;
-    p.then(function(){
-      /* the element claims to be playing; check that the clock really moves,
-         because a media session that died while the page was away stays
-         silent while looking alive */
+    if (playing()){
+      const from = a.currentTime, at = Date.now();
       setTimeout(function(){
-        if (wantPlay && !a.paused && a.currentTime <= from + 0.02 && Date.now() - at >= 500){
+        /* the element claims to play but its clock is not moving: the media
+           session died while the page was away, so start it again */
+        if (armed && !a.paused && a.currentTime <= from + 0.02 && Date.now() - at >= 500){
           try { a.pause(); a.currentTime = from; } catch (_) {}
-          attempt();
+          playNow();
         }
       }, 700);
-    }, function(){ attempt(); });
+      return;
+    }
+    playNow();
   }
-  function setMuted(m){
-    muted = m;
-    if (el){ el.muted = m; el.volume = m ? 0 : VOL; }
-    if (!m && started && el && (el.paused || el.ended)) attempt();
-  }
-  ['pointerdown','touchstart','click'].forEach(function(ev){
-    document.addEventListener(ev, function(){ if (wantPlay && !trial && !audible()) attempt(); }, { passive: true, capture: true });
+  /* the release that ends the drag: the moment iOS Safari allows audio */
+  ['pointerup','touchend','click'].forEach(function(ev){
+    document.addEventListener(ev, function(){ if (armed && !playing()) playNow(); }, { passive: true, capture: true });
   });
   addEventListener('pageshow', resume);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) resume(); });
   ensure();
-  return { start, setMuted, isMuted: () => muted, isStarted: () => started, element: () => ensure() };
+  return { start, element: () => ensure() };
 })();
 
 /* ================= heart balloons ================= */
@@ -616,7 +583,6 @@ function renderRibbon(p){
 
 function beginDrag(e){
   if (done) return;
-  Music.start();
   dragging = true; travelled = 0; lastPt = { x: e.clientX, y: e.clientY };
   heartBox.classList.add('grabbing');
   hint.classList.add('hide');
@@ -626,10 +592,10 @@ function beginDrag(e){
 }
 function moveDrag(e){
   if (!dragging || done) return;
-  Music.start();
   const dx = e.clientX - lastPt.x, dy = e.clientY - lastPt.y;
   travelled += Math.hypot(dx, dy);
   lastPt = { x: e.clientX, y: e.clientY };
+  if (travelled > 0) Music.start();   /* the ribbon is really being dragged */
   progress = Math.min(1, travelled / NEED);
   renderRibbon(progress);
   if (progress >= 1){ dragging = false; heartBox.classList.remove('grabbing'); untie(); }
@@ -780,7 +746,7 @@ let shownAt = 0;
 async function untie(){
   if (done) return;
   done = true;
-  Music.start();
+  Music.start();   /* the ribbon came free: the song starts with the words */
   hint.classList.add('hide');
   const t0 = performance.now(), dur = 620;
   (function step(now){
@@ -813,17 +779,6 @@ function nowSeconds(){
   if (done) LyricView.tick(nowSeconds());
   requestAnimationFrame(loop);
 })();
-
-/* speaker */
-const soundTop = $('soundTop');
-soundTop.addEventListener('click', function(e){
-  e.stopPropagation();
-  const next = !Music.isMuted();
-  Music.setMuted(next);
-  if (!Music.isStarted()) Music.start();
-  soundTop.classList.toggle('off', next);
-  soundTop.setAttribute('aria-pressed', String(!next));
-});
 
 /* first-time hint */
 let seen = false;
