@@ -636,6 +636,11 @@ const CUES = [
   { t: 22.05, clear: true }
 ];
 
+/* the picture ran ~0.5s ahead of the sound, so every cue is pushed back by this.
+   one number to tune: raise it if the words still come early, lower it if late */
+const CUE_OFFSET = 0.5;
+CUES.forEach(function (c) { c.t = +(c.t + CUE_OFFSET).toFixed(2); });
+
 const LyricView = (function(){
   let lines = [];        /* {text, el} */
   let idx = 0;           /* how many cues applied */
