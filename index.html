@@ -150,6 +150,13 @@ h3{font-size:clamp(1.12rem,1.5vw,1.32rem);font-weight:600}
 .shot figcaption span{display:block;font-size:.68rem;color:#d8a07f;font-weight:600;margin-bottom:2px}
 .work-note{margin-top:26px;padding:18px 20px;border:1px solid var(--dark-line);border-radius:14px;background:var(--dark-2);font-size:.94rem;color:var(--dark-muted);display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .work-note strong{color:#f6f1e8;font-weight:600}
+.shot a{display:block}
+.is-off{display:none!important}
+.filters{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-bottom:clamp(16px,2.2vw,22px);padding-bottom:2px}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:.5em 1.05em;border-radius:999px;border:1px solid var(--dark-line);background:var(--dark-2);color:var(--dark-muted);font:inherit;font-size:.88rem;font-weight:500;line-height:1.5;cursor:pointer;white-space:nowrap;transition:color .16s,border-color .16s,background-color .16s}
+.chip:hover{color:#f6f1e8;border-color:#e08a5f}
+.chip[aria-pressed="true"]{background:#e08a5f;border-color:#e08a5f;color:#141210;font-weight:600}
 
 /* ---------- questions ---------- */
 .q-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
@@ -373,70 +380,86 @@ h3{font-size:clamp(1.12rem,1.5vw,1.32rem);font-weight:600}
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow">أعمالي</p>
-        <h2>معرض المواقع لسه فاضي. وأنا مش بحطّ صور قوالب وأقول عليها شغلي.</h2>
+        <h2>معرض المواقع لسه صغير. وأنا مش بحطّ صور قوالب وأقول عليها شغلي.</h2>
         <p class="lead">اللي تحت ده شغل بصري عملته بنفسي: ستيلز من «النداهة»، فيلم قصير رأسي، من تطوير المشاهد والإضاءة لحد آخر لقطة. نفس التركيز على التفاصيل هو اللي بيحصل في موقعك.</p>
       </div>
 
+      <div class="filters" id="workFilters" role="group" aria-label="تصفية الأعمال"></div>
+
       <div class="shots">
-        <figure class="shot reveal">
+        <figure class="shot reveal" data-cat="">
           <img src="assets/nadaha-01-canal.jpg" alt="مشهد افتتاحية: ترعة في قرية مصرية تحت ضوء القمر" width="720" height="1280" decoding="async">
           <figcaption><span>مشهد 1</span>الافتتاحية · الترعة قبل ما يحصل حاجة</figcaption>
         </figure>
-        <figure class="shot reveal">
+        <figure class="shot reveal" data-cat="">
           <img src="assets/nadaha-02-eye.jpg" alt="لقطة مقربة لعين رجل مبتلة" width="720" height="1280" loading="lazy" decoding="async">
           <figcaption><span>مشهد 2</span>العين · التفاصيل هي اللي بتخلي المشهد يتحس</figcaption>
         </figure>
-        <figure class="shot reveal">
+        <figure class="shot reveal" data-cat="">
           <img src="assets/nadaha-03-pull.jpg" alt="رجل في الماية بيحاول يطلع من الترعة" width="720" height="1280" loading="lazy" decoding="async">
           <figcaption><span>مشهد 3</span>السحب · مشهد الحركة الأساسي</figcaption>
         </figure>
-        <figure class="shot reveal">
+        <figure class="shot reveal" data-cat="">
           <img src="assets/nadaha-04-sink.jpg" alt="إيد طالعة من الماية وسط ضوء القمر" width="720" height="1280" loading="lazy" decoding="async">
           <figcaption><span>مشهد 4</span>الإيد اللي بتغرق</figcaption>
         </figure>
-        <figure class="shot reveal">
+        <figure class="shot reveal" data-cat="">
           <img src="assets/nadaha-05-shoe.jpg" alt="جزمة قديمة على طين جانب الترعة وقت الفجر" width="720" height="1280" loading="lazy" decoding="async">
           <figcaption><span>مشهد 5</span>الجزمة اللي فضلت على الطين</figcaption>
         </figure>
-        <figure class="shot reveal">
+        <figure class="shot reveal" data-cat="">
           <img src="assets/nadaha-06-office.jpg" alt="مشهد مكتب: مدير واقف على موظف" width="720" height="1280" loading="lazy" decoding="async">
           <figcaption><span>مشهد 6</span>المكتب · أول ضغط في الحكاية</figcaption>
         </figure>
-        <figure class="shot reveal">
+        <figure class="shot reveal" data-cat="">
           <img src="assets/nadaha-07-call.jpg" alt="رجل بيتكلم في التليفون في نور خفيف" width="720" height="1280" loading="lazy" decoding="async">
           <figcaption><span>مشهد 7</span>المكالمة اللي غيّرت كل حاجة</figcaption>
         </figure>
-        <figure class="shot reveal">
+        <figure class="shot reveal" data-cat="">
           <img src="assets/nadaha-08-room.jpg" alt="أوضة بسيطة بإضاءة دافية ورجل قاعد على السرير" width="720" height="1280" loading="lazy" decoding="async">
           <figcaption><span>مشهد 8</span>أوضة محمود · إضاءة دافية وبيت مقفول</figcaption>
         </figure>
-        <figure class="shot reveal">
+        <figure class="shot reveal" data-cat="">
           <img src="assets/nadaha-09-hug.jpg" alt="رجل بيحضن أمه العجوزة" width="720" height="1280" loading="lazy" decoding="async">
           <figcaption><span>مشهد 9</span>الحضن · آخر مشهد دافي قبل النهاية</figcaption>
         </figure>
-        <figure class="shot reveal">
+        <figure class="shot reveal" data-cat="">
           <img src="assets/nadaha-10-kids.jpg" alt="ولاد بيطيروا في الماية وقت الغروب" width="720" height="1280" loading="lazy" decoding="async">
           <figcaption><span>مشهد 10</span>الذكرى · الولاد في الماية</figcaption>
         </figure>
-        <figure class="shot reveal">
+        <figure class="shot reveal" data-cat="">
           <img src="assets/nadaha-11-grandma.jpg" alt="جدة بتبتسم وإيدها على كتف حفيدها" width="720" height="1280" loading="lazy" decoding="async">
           <figcaption><span>مشهد 11</span>الجدة · المشهد اللي بيوجع</figcaption>
         </figure>
-        <figure class="shot reveal">
+        <figure class="shot reveal" data-cat="">
           <img src="assets/nadaha-12-face.jpg" alt="وش شاحب لست مغموسة في الماية تحت القمر" width="720" height="1280" loading="lazy" decoding="async">
           <figcaption><span>مشهد 12</span>وش النداهة الحقيقي</figcaption>
         </figure>
+        <figure class="shot reveal" data-cat="clinics">
+          <a href="https://mohamedali-ui.github.io/pearl-smile/">
+            <img src="assets/pearl-smile-01.jpg" alt="موقع عيادة بيرل سمايل: الاسم واللوجو فوق وصورة غرفة العلاج، بخلفية تركواز" width="720" height="960" loading="lazy" decoding="async">
+          </a>
+          <figcaption><span>عيادة أسنان</span>بيرل سمايل · حجز على واتساب وخريطة</figcaption>
+        </figure>
+        <figure class="shot reveal" data-cat="clinics">
+          <a href="https://mohamedali-ui.github.io/mohamed-ali/two-hearts/">
+            <img src="assets/two-hearts-01.jpg" alt="موقع عيادة قلبين للنساء والتوليد: الاسم واللوجو بلون نبيتي وصورة العيادة" width="720" height="960" loading="lazy" decoding="async">
+          </a>
+          <figcaption><span>عيادة نساء وتوليد</span>قلبين · مواعيد وسونار ومتابعة حمل</figcaption>
+        </figure>
+        <figure class="shot reveal" data-cat="portfolio">
+          <a href="https://mohamedali-ui.github.io/murad-sultan/">
+            <img src="assets/murad-sultan-01.jpg" alt="موقع مراد سلطان: اسمه بحروف كبيرة والكاميرا ثلاثية الأبعاد مفرومة وراه على خلفية غامقة" width="720" height="960" loading="lazy" decoding="async">
+          </a>
+          <figcaption><span>بورتفوليو شخصي</span>مراد سلطان · كاميرا 3D بتتفك مع السكرول</figcaption>
+        </figure>
       </div>
 
-      <div class="work-note reveal">
+      <div class="work-note reveal" data-cat="">
         <strong>عايز تشوف الحلقة الأولى كاملة؟</strong>
         <span>ابعتلي على واتساب وأبعتهالك.</span>
       </div>
 
-      <div class="work-note reveal" style="margin-top:14px">
-        <strong>وعايز تشوف موقع عيادة كامل؟</strong>
-        <span><a href="https://mohamedali-ui.github.io/pearl-smile/" style="color:inherit;text-decoration:underline">افتح الديمو: عيادة بيرل سمايل للأسنان</a>، صفحة كاملة بحجز على واتساب وخريطة.</span>
-      </div>
     </div>
   </section>
 
@@ -598,6 +621,47 @@ h3{font-size:clamp(1.12rem,1.5vw,1.32rem);font-weight:600}
   </a>
 </div>
 
+<script>
+(function(){
+  /* ===== أقسام الأعمال =====
+     عشان تضيف قسم جديد: ضيف سطر هنا {key:"...", label:"..."}،
+     وبعدين حط data-cat="..." على كارت الشغل بتاعه.
+     القسم اللي مفيش فيه شغل مش بيظهر خالص. */
+  var CATS = [
+    {key:"clinics",     label:"عيادات"},
+    {key:"restaurants", label:"مطاعم"},
+    {key:"portfolio",   label:"بورتفوليو شخصي"}
+  ];
+
+  var bar = document.getElementById("workFilters");
+  var items = [].slice.call(document.querySelectorAll("[data-cat]"));
+  if (!bar || !items.length) return;
+
+  var has = {};
+  items.forEach(function(el){ var c = el.getAttribute("data-cat"); if (c) has[c] = 1; });
+
+  var chips = [{key:"all", label:"الكل"}].concat(CATS.filter(function(c){ return has[c.key]; }));
+
+  chips.forEach(function(c, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = c.label;
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.addEventListener("click", function(){ apply(c.key, b); });
+    bar.appendChild(b);
+  });
+
+  function apply(key, btn){
+    [].forEach.call(bar.querySelectorAll(".chip"), function(x){ x.setAttribute("aria-pressed", String(x === btn)); });
+    items.forEach(function(el){
+      var show = key === "all" || el.getAttribute("data-cat") === key;
+      el.classList.toggle("is-off", !show);
+      if (show) el.classList.add("in");
+    });
+  }
+})();
+</script>
 <script>
 (function(){
   var els = document.querySelectorAll('.reveal');
